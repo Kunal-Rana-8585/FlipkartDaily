@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "Flipkart Daily API",
+    "description": "Complete API collection for Flipkart Daily - Grocery and Daily Essentials Delivery System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Add Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brand\": \"Amul\",\n  \"category\": \"Milk\",\n  \"price\": 100\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items"]
+        },
+        "description": "Add a new item to the catalog with brand, category, and price"
+      }
+    },
+    {
+      "name": "2. Add Inventory",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brand\": \"Amul\",\n  \"category\": \"Milk\",\n  \"quantity\": 10\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/inventory",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "inventory"]
+        },
+        "description": "Add inventory quantity to an existing item"
+      }
+    },
+    {
+      "name": "3. Search by Brand",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filters\": {\n    \"brands\": [\"Nestle\"]\n  },\n  \"sortCriteria\": {\n    \"sortBy\": \"PRICE\",\n    \"sortOrder\": \"ASC\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "search"]
+        },
+        "description": "Search items by brand(s)"
+      }
+    },
+    {
+      "name": "4. Search by Category",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filters\": {\n    \"categories\": [\"Milk\"]\n  },\n  \"sortCriteria\": {\n    \"sortBy\": \"PRICE\",\n    \"sortOrder\": \"ASC\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "search"]
+        },
+        "description": "Search items by category(ies)"
+      }
+    },
+    {
+      "name": "5. Search by Price Range",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filters\": {\n    \"priceFrom\": 70,\n    \"priceTo\": 100\n  },\n  \"sortCriteria\": {\n    \"sortBy\": \"PRICE\",\n    \"sortOrder\": \"ASC\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "search"]
+        },
+        "description": "Search items within a price range"
+      }
+    },
+    {
+      "name": "6. Search with Multiple Filters",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filters\": {\n    \"categories\": [\"Milk\"],\n    \"brands\": [\"Amul\", \"Nestle\"],\n    \"priceFrom\": 50,\n    \"priceTo\": 150\n  },\n  \"sortCriteria\": {\n    \"sortBy\": \"PRICE\",\n    \"sortOrder\": \"DESC\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "search"]
+        },
+        "description": "Search with combination of multiple filter criteria"
+      }
+    },
+    {
+      "name": "7. Search with Price DESC Sort",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filters\": {\n    \"categories\": [\"Milk\"]\n  },\n  \"sortCriteria\": {\n    \"sortBy\": \"PRICE\",\n    \"sortOrder\": \"DESC\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "search"]
+        },
+        "description": "Search with price descending sort"
+      }
+    },
+    {
+      "name": "8. Search with Quantity Sort",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filters\": {\n    \"categories\": [\"Milk\"]\n  },\n  \"sortCriteria\": {\n    \"sortBy\": \"QUANTITY\",\n    \"sortOrder\": \"ASC\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/items/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "search"]
+        },
+        "description": "Search with quantity ascending sort"
+      }
+    },
+    {
+      "name": "9. Get All Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/items",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items"]
+        },
+        "description": "Get all items in inventory"
+      }
+    },
+    {
+      "name": "10. Get Inventory Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/items/summary",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items", "summary"]
+        },
+        "description": "Get inventory summary grouped by brand and category"
+      }
+    },
+    {
+      "name": "11. Clear Inventory",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/items",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "items"]
+        },
+        "description": "Clear all inventory (useful for testing)"
+      }
+    }
+  ]
+}
+
